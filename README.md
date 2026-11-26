@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <strong>The marketing site for <a href="https://github.com/code4mk/figyterm">FigyTerm</a></strong> —
-  a modern, intelligent terminal for macOS, Linux and Windows.
+  <strong>The marketing site for <a href="https://github.com/code4mk/figyterm">Figylo</a></strong> —
+  the AI-native developer workspace for macOS, Linux and Windows.
 </p>
 
 <p align="center">
-  <a href="https://figyterm.code4mk.org">figyterm.code4mk.org</a>
+  <em>Domain pending — see <code>docs/figylo-rebrand.md</code></em>
 </p>
 
 ---
@@ -45,7 +45,7 @@ than in a page, the navigation, the footer and the sitemap separately.
 | File | Holds |
 |---|---|
 | `lib/site.ts` | Name, tagline, URLs, install commands, keywords, navigation, footer columns, the route table |
-| `lib/features.ts` | The feature catalogue — one entry per `/features/<slug>` page |
+| `lib/services.ts` | The service catalogue — one entry per `/services/<slug>` page |
 | `lib/content.ts` | Command specs, keyboard shortcuts, the Fig comparison table, the general FAQ |
 | `lib/screenshots.ts` | Every screenshot the site can show |
 | `lib/jsonld.ts` | Structured-data builders |
@@ -57,22 +57,22 @@ the navigation and forgotten by search engines, or the other way round.
 
 ```
 /                          Home
-/features                  Feature index
-/features/[slug]           Nine feature pages, from lib/features.ts
+/services                  Service index
+/services/[slug]           Seven service pages, from lib/services.ts
 /download                  Per-platform install instructions
 /shortcuts                 Every keyboard shortcut, both spellings
 /specs                     The completion spec catalogue
-/fig-alternative           FigyTerm vs Fig vs Terminal.app
 /faq                       General questions plus each feature's own
 /privacy                   What is collected (nothing) and where data lives
 ```
 
-`/fig-alternative` rather than `/vs-fig` on purpose — it is the phrase people
-search for.
+`site.repo` and the install one-liners still point at the application's
+existing GitHub URLs: renaming that repository is out of scope for the website
+rebrand, and they are live links. See `docs/figylo-rebrand.md`.
 
-## Adding a feature page
+## Adding a service page
 
-Append an entry to the `features` array in `lib/features.ts`. That is the whole
+Append an entry to the `services` array in `lib/services.ts`. That is the whole
 task: the page, its metadata, its Open Graph card, the navigation menu entry,
 the home page card, the footer link, the FAQ section and the sitemap entry all
 come from it.
@@ -117,7 +117,7 @@ Capture at **3002 × 1898** to match the existing set. See
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://figyterm.code4mk.org` | Canonical origin. Used for canonicals, Open Graph URLs, the sitemap and every `@id` in the structured data |
+| `NEXT_PUBLIC_SITE_URL` | the live origin | Canonical origin. Used for canonicals, Open Graph URLs, the sitemap and every `@id` in the structured data |
 
 Set it for a preview deployment so the canonicals do not all point at
 production.
@@ -125,10 +125,10 @@ production.
 ## Deployment
 
 Static output, deployed on Vercel. `next.config.ts` pins the Turbopack root to
-this directory — the FigyTerm app repo has its own lockfile, and without the
+this directory — the Figylo app repo has its own lockfile, and without the
 pin Turbopack guesses the parent.
 
 ## Licence
 
-MIT, same as [FigyTerm](https://github.com/code4mk/figyterm). Built by
+MIT, same as [Figylo](https://github.com/code4mk/figyterm). Built by
 [code4mk](https://code4mk.org).

@@ -3,7 +3,7 @@ import { pillars } from "@/lib/site";
 
 export function Pillars() {
   return (
-    <section aria-label="Why FigyTerm" className="border-t border-edge py-20">
+    <section aria-label="Why Figylo" className="border-t border-edge py-20">
       <div className="container-page grid gap-10 md:grid-cols-3">
         {pillars.map((pillar) => (
           <div key={pillar.title}>

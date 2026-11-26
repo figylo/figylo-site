@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 import { navLinks, site } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 
 export function Nav() {
   const pathname = usePathname();
@@ -91,7 +92,7 @@ export function Nav() {
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-expanded={menuOpen}
                   aria-haspopup="true"
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-fg ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-surface-hover hover:text-fg ${
                     isActive(link.href) ? "text-fg" : "text-fg-muted"
                   }`}
                 >
@@ -110,7 +111,7 @@ export function Nav() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-white/5 hover:text-fg ${
+                  className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-surface-hover hover:text-fg ${
                     isActive(link.href) ? "text-fg" : "text-fg-muted"
                   }`}
                 >
@@ -122,6 +123,7 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={site.repo}
             target="_blank"
@@ -156,25 +158,25 @@ export function Nav() {
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-edge bg-canvas px-5 pb-10 pt-4 lg:hidden"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-subtle">
-            Features
+            Services
           </p>
           <ul className="mt-3 grid gap-1 sm:grid-cols-2">
-            {features.map((feature) => (
-              <li key={feature.slug}>
+            {services.map((service) => (
+              <li key={service.slug}>
                 <Link
-                  href={`/features/${feature.slug}`}
-                  className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[15px] text-fg-muted transition-colors hover:bg-white/[0.04] hover:text-fg"
+                  href={`/services/${service.slug}`}
+                  className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-[15px] text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                 >
                   <span
                     className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-edge bg-panel-2"
-                    style={{ color: feature.accent }}
+                    style={{ color: service.accent }}
                   >
-                    <Icon name={feature.icon} className="size-4" />
+                    <Icon name={service.icon} className="size-4" />
                   </span>
-                  {feature.navLabel}
-                  {feature.badge && (
+                  {service.navLabel}
+                  {service.badge && (
                     <span className="ml-auto rounded-full border border-edge px-2 py-0.5 text-[10px] uppercase tracking-wider text-fg-subtle">
-                      {feature.badge}
+                      {service.badge}
                     </span>
                   )}
                 </Link>
@@ -221,53 +223,54 @@ export function Nav() {
   );
 }
 
-/** The features mega menu. Desktop only — mobile gets the same list inline. */
+/** The services mega menu. Desktop only — mobile gets the same list inline. */
 function FeatureMenu() {
   return (
     <div className="absolute left-1/2 top-full z-50 w-[46rem] -translate-x-1/2 pt-3">
-      <div className="overflow-hidden rounded-2xl border border-edge bg-panel/95 shadow-2xl shadow-black/60 ring-edge backdrop-blur-xl">
+      <div className="overflow-hidden rounded-2xl border border-edge bg-panel/95 shadow-panel ring-edge backdrop-blur-xl">
         <ul className="grid grid-cols-2 gap-1 p-2">
-          {features.map((feature) => (
-            <li key={feature.slug}>
+          {services.map((product) => (
+            <li key={product.slug}>
               <Link
-                href={`/features/${feature.slug}`}
-                className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-white/[0.04]"
+                href={`/services/${product.slug}`}
+                className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-surface-hover"
               >
                 <span
                   className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-edge bg-panel-2"
-                  style={{ color: feature.accent }}
+                  style={{ color: product.accent }}
                 >
-                  <Icon name={feature.icon} className="size-4.5" />
+                  <Icon name={product.icon} className="size-4.5" />
                 </span>
                 <span className="min-w-0">
                   <span className="flex items-center gap-2">
                     <span className="text-sm font-medium text-fg">
-                      {feature.navLabel}
+                      {product.navLabel}
                     </span>
-                    {feature.badge && (
+                    {product.badge && (
                       <span
                         className="rounded-full px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider"
                         style={{
-                          color: feature.accent,
-                          backgroundColor: `color-mix(in oklab, ${feature.accent} 14%, transparent)`,
+                          color: product.accent,
+                          backgroundColor: `color-mix(in oklab, ${product.accent} 14%, transparent)`,
                         }}
                       >
-                        {feature.badge}
+                        {product.badge}
                       </span>
                     )}
                   </span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-fg-subtle">
-                    {feature.tagline}
+                    {product.tagline}
                   </span>
                 </span>
               </Link>
+
             </li>
           ))}
         </ul>
 
         <Link
-          href="/features"
-          className="flex items-center justify-between border-t border-edge px-5 py-3.5 text-sm text-fg-muted transition-colors hover:bg-white/[0.03] hover:text-fg"
+          href="/services"
+          className="flex items-center justify-between border-t border-edge px-5 py-3.5 text-sm text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
         >
           Everything in one place
           <Icon name="arrow-right" className="size-4" />

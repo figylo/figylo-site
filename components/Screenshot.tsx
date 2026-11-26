@@ -29,7 +29,7 @@ export function Screenshot({
 
   return (
     <figure className={`group/shot ${className}`}>
-      <div className="overflow-hidden rounded-xl border border-edge bg-panel shadow-2xl shadow-black/50 ring-edge">
+      <div className="overflow-hidden rounded-xl border border-edge bg-panel shadow-panel ring-edge">
         <div className="flex items-center gap-2 border-b border-edge/70 px-3 py-2.5">
           <span className="flex gap-1.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />
@@ -37,7 +37,7 @@ export function Screenshot({
             <span className="size-2.5 rounded-full bg-[#28c840]" />
           </span>
           <span className="ml-1.5 truncate text-[11px] font-medium text-fg-subtle">
-            {title ?? `FigyTerm — ${shot.label}`}
+            {title ?? `Figylo — ${shot.label}`}
           </span>
         </div>
 

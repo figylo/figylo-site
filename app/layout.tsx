@@ -70,8 +70,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07070a",
-  colorScheme: "dark",
+  /*
+   * One per theme, so the browser chrome on mobile matches the page rather
+   * than staying black behind a white site.
+   */
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#08080c" },
+  ],
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,7 +87,40 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+    /*
+      `suppressHydrationWarning` is required here, not a shortcut around a
+      bug. The script below writes `data-theme` onto this element before React
+      hydrates, so the DOM deliberately carries an attribute the server HTML
+      does not — the server cannot know the preference, since it lives in the
+      reader's localStorage. React would otherwise report that difference as a
+      hydration mismatch on every page load.
+
+      It suppresses one element deep, which is exactly the scope wanted: the
+      <html> tag's own attributes, and nothing inside it.
+    */
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/*
+          Runs before the first paint, so a forced theme is on <html> by the
+          time anything renders. Without it a reader who chose light would get
+          one frame of the dark default on every navigation — the flash that
+          makes a theme toggle feel broken.
+
+          Deliberately tiny, deliberately inline, and wrapped in try/catch
+          because storage throws rather than returns null in some privacy
+          modes. Doing nothing there is correct: the page falls back to the
+          system preference, which is the default anyway.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("figylo-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh antialiased">
         {/*
           The site-wide entities, emitted once. Pages add their own WebPage and

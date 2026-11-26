@@ -10,7 +10,7 @@ import { breadcrumbList, graph, webPage } from "@/lib/jsonld";
 
 const title = "Privacy";
 const description =
-  "FigyTerm collects nothing. No telemetry, no analytics, no account, and no network request beyond an update check against GitHub Releases. Your commands, history, files, collections and drawings stay on your machine.";
+  "Figylo collects nothing. No telemetry, no analytics, no account, and no network request beyond an update check against GitHub Releases. Your commands, history, files, collections and drawings stay on your machine.";
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +32,7 @@ const crumbs = [
 const dataMap = [
   {
     what: "Commands and shell history",
-    where: "Your shell's own history file, read by FigyTerm and never copied elsewhere.",
+    where: "Your shell's own history file, read by Figylo and never copied elsewhere.",
   },
   {
     what: "Autocomplete matching",
@@ -56,7 +56,15 @@ const dataMap = [
   },
   {
     what: "Claude Code conversations",
-    where: "Handled by the Claude Code CLI itself, under its own terms. FigyTerm draws the window and stores nothing.",
+    where: "Handled by the Claude Code CLI itself, under its own terms. Figylo draws the window and stores nothing.",
+  },
+  {
+    what: "Figy Harness conversations",
+    where: "The transcript and its token ledger are a local database on your machine. What the agent reads is sent to the model you configured, through OpenRouter — the one part of Figylo that leaves your machine, and only once you start a conversation.",
+  },
+  {
+    what: "Your model API key",
+    where: "The operating system keychain, not a config file.",
   },
 ];
 
@@ -74,13 +82,13 @@ export default function PrivacyPage() {
         crumbs={crumbs}
         eyebrow="Privacy"
         title="There is nothing to opt out of"
-        lede="FigyTerm has no analytics pipeline, no crash reporter, no account system and no server of its own. This page exists to say exactly that, and to be specific about where each thing you make actually lives."
+        lede="Figylo has no analytics pipeline, no crash reporter, no account system and no server of its own. This page exists to say exactly that, and to be specific about where each thing you make actually lives."
       >
         <LinkButton href={site.repo} icon="github" external>
           Read the source
         </LinkButton>
         <LinkButton href="/download" variant="secondary" icon="download">
-          Download FigyTerm
+          Download Figylo
         </LinkButton>
       </PageHeader>
 
@@ -111,7 +119,7 @@ export default function PrivacyPage() {
             The one request the app makes
           </h2>
           <p className="mt-4 text-base leading-relaxed text-fg-muted">
-            FigyTerm checks GitHub Releases for a new version. That is a request
+            Figylo checks GitHub Releases for a new version. That is a request
             to GitHub for a public file, carrying nothing about you beyond what
             any HTTP request carries — and it is the only network call the app
             initiates on its own. Everything else that leaves your machine
@@ -119,12 +127,24 @@ export default function PrivacyPage() {
             panel, a request you fired from the API client, a{" "}
             <code className="font-mono text-fg">git push</code> you ran.
           </p>
+          <p className="mt-4 text-base leading-relaxed text-fg-muted">
+            The agents are the honest exception, and they are worth stating
+            plainly rather than burying. An agent needs a model, and the model
+            is not on your machine: once you start a conversation in{" "}
+            <strong className="font-medium text-fg">Figy Harness</strong>, the
+            files it reads and the commands it runs are sent to the provider
+            you configured, through OpenRouter and under that provider&apos;s
+            terms. The Claude Code window is the same arrangement with
+            Anthropic. Neither sends anything before you open it, neither is
+            on by default, and nothing is routed through a server of ours —
+            there isn&apos;t one.
+          </p>
         </div>
 
         <div className="mt-12 overflow-hidden rounded-2xl border border-edge bg-panel/40 ring-edge">
           <table className="w-full min-w-[34rem] border-collapse text-left">
             <caption className="sr-only">
-              Where each kind of data FigyTerm handles is stored
+              Where each kind of data Figylo handles is stored
             </caption>
             <thead>
               <tr className="border-b border-edge">

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routes, site } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 
 /**
  * Built from the same two arrays the navigation is, so a page cannot exist in
@@ -19,8 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const featurePages = features.map((feature) => ({
-    url: `${site.url}/features/${feature.slug}`,
+  const featurePages = services.map((service) => ({
+    url: `${site.url}/services/${service.slug}`,
     lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.8,

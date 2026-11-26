@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { footerColumns, site } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 
 export function Footer() {
   return (
@@ -38,18 +38,18 @@ export function Footer() {
           </div>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <nav aria-label="Features">
+            <nav aria-label="Services">
               <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-subtle">
-                Features
+                Services
               </h2>
               <ul className="mt-4 space-y-3">
-                {features.map((feature) => (
-                  <li key={feature.slug}>
+                {services.map((service) => (
+                  <li key={service.slug}>
                     <Link
-                      href={`/features/${feature.slug}`}
+                      href={`/services/${service.slug}`}
                       className="text-sm text-fg-muted transition-colors hover:text-fg"
                     >
-                      {feature.navLabel}
+                      {service.navLabel}
                     </Link>
                   </li>
                 ))}
@@ -103,8 +103,6 @@ export function Footer() {
             >
               {site.author}
             </a>
-            <span aria-hidden="true">·</span>
-            Not affiliated with Fig or Amazon Web Services
           </p>
         </div>
       </div>

@@ -9,12 +9,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { Cta } from "@/components/Cta";
 import { site } from "@/lib/site";
 import { faqs } from "@/lib/content";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 import { breadcrumbList, faqPage, graph, webPage } from "@/lib/jsonld";
 
 const title = "FAQ";
 const description =
-  "Answers about FigyTerm: what it is, which platforms it runs on, why macOS and Windows warn about the unsigned build, how updates work, what each panel does, and why none of your commands ever leave your machine.";
+  "Answers about Figylo: what it is, which platforms it runs on, why macOS and Windows warn about the unsigned build, how updates work, what each panel does, and why none of your commands ever leave your machine.";
 
 export const metadata: Metadata = {
   title,
@@ -33,12 +33,12 @@ const crumbs = [
 ];
 
 /**
- * Every question on the site, general first and then each feature's own.
+ * Every question on the site, general first and then each service's own.
  *
- * Merged here rather than duplicated, so a question answered on a feature page
+ * Merged here rather than duplicated, so a question answered on a service page
  * is the same question here — and the FAQPage structured data covers the lot.
  */
-const everyFaq = [...faqs, ...features.flatMap((f) => f.faqs)];
+const everyFaq = [...faqs, ...services.flatMap((f) => f.faqs)];
 
 export default function FaqPage() {
   return (
@@ -72,7 +72,7 @@ export default function FaqPage() {
         }
       >
         <LinkButton href="/download" icon="download">
-          Download FigyTerm
+          Download Figylo
         </LinkButton>
         <LinkButton href={site.docs} variant="secondary" external>
           Read the docs
@@ -88,19 +88,19 @@ export default function FaqPage() {
             <FaqList faqs={faqs} />
           </div>
 
-          {features.map((feature) => (
+          {services.map((service) => (
             <div
-              key={feature.slug}
+              key={service.slug}
               className="mt-14"
-              style={{ "--accent": feature.accent } as React.CSSProperties}
+              style={{ "--accent": service.accent } as React.CSSProperties}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-accent flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]">
-                  <Icon name={feature.icon} className="size-4" />
-                  {feature.navLabel}
+                  <Icon name={service.icon} className="size-4" />
+                  {service.navLabel}
                 </h2>
                 <Link
-                  href={`/features/${feature.slug}`}
+                  href={`/services/${service.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs text-fg-subtle transition-colors hover:text-fg-muted"
                 >
                   Read the full page
@@ -108,7 +108,7 @@ export default function FaqPage() {
                 </Link>
               </div>
               <div className="mt-6">
-                <FaqList faqs={feature.faqs} />
+                <FaqList faqs={service.faqs} />
               </div>
             </div>
           ))}

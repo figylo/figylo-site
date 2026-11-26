@@ -1,5 +1,5 @@
 import { site } from "./site";
-import { features } from "./features";
+import { services } from "./services";
 import { readyScreenshots } from "./screenshots";
 
 /**
@@ -47,19 +47,12 @@ export function softwareApplication(): Node {
     "@type": "SoftwareApplication",
     "@id": ids.app,
     name: site.name,
-    alternateName: ["FigyTerm Terminal", "Figy Term"],
+    alternateName: ["Figy Lo"],
     description: site.longDescription,
-    /*
-     * schema.org defines this field for exactly the problem FigyTerm has: a
-     * name one letter from `figterm`, which sends engines and LLMs to the
-     * discontinued Fig instead. Stating the difference in the field built for
-     * it is stronger than hoping prose carries it.
-     */
-    disambiguatingDescription: site.disambiguation,
     keywords: site.keywords.join(", "),
     sameAs: [site.repo, site.releases],
     applicationCategory: "DeveloperApplication",
-    applicationSubCategory: "Terminal Emulator",
+    applicationSubCategory: "Developer Workspace",
     operatingSystem: ["macOS 12 or later", "Linux", "Windows 10 1809 or later"],
     processorRequirements:
       "Apple Silicon (aarch64) or Intel/AMD (x64); Linux and Windows are x86_64",
@@ -77,7 +70,7 @@ export function softwareApplication(): Node {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
     },
-    featureList: features.map((f) => f.name),
+    featureList: services.map((f) => f.name),
     // Only captured screenshots — a placeholder has no image to cite.
     screenshot: readyScreenshots.map((shot) => ({
       "@type": "ImageObject",

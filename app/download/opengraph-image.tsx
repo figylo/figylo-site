@@ -1,6 +1,6 @@
 import { renderOgCard, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 
-export const alt = "FigyTerm — Running in under a minute";
+export const alt = "Figylo — Running in under a minute";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

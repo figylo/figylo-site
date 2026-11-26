@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Pillars } from "@/components/Pillars";
-import { FeatureCard } from "@/components/FeatureCard";
+import { ServiceCard } from "@/components/ServiceCard";
 import { Showcase } from "@/components/Showcase";
 import { Section, SectionHeading } from "@/components/SectionHeading";
 import { FaqList } from "@/components/Faq";
@@ -12,7 +12,7 @@ import { LinkButton } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { CopyCommand } from "@/components/CopyCommand";
 import { site } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 import { faqs, trustPoints } from "@/lib/content";
 import { faqPage, graph, webPage } from "@/lib/jsonld";
 
@@ -30,58 +30,58 @@ const showcase = [
   {
     id: "autocomplete",
     title: "Suggestions that understand the command",
-    body: "Type git and FigyTerm knows the subcommands, their descriptions and your branches. Tab accepts, arrows navigate, Esc dismisses.",
-    href: "/features/autocomplete",
-    linkLabel: "How autocomplete works",
+    body: "Type git and Figylo knows the subcommands, their descriptions and your branches. Tab accepts, arrows navigate, Esc dismisses.",
+    href: "/services/figy-terminal",
+    linkLabel: "About Figy Terminal",
   },
   {
     id: "code-editor",
     title: "An editor that lives in the terminal",
     body: "One shortcut opens a real editor over the shell: file tabs, a breadcrumb and a resizable file tree. Click a path in terminal output and the file opens at that line.",
-    href: "/features/code-editor",
-    linkLabel: "Inside the editor",
+    href: "/services/figy-code-editor",
+    linkLabel: "About Figy Code Editor",
   },
   {
     id: "api-client",
     title: "Fire the request without leaving",
-    body: "FigyMan sends from Rust rather than the webview, so the headers, redirects and timings are the real ones — and your existing collections import and export unharmed.",
-    href: "/features/api-client",
-    linkLabel: "About the API client",
+    body: "Figy Man sends from Rust rather than the webview, so the headers, redirects and timings are the real ones — and your existing collections import and export unharmed.",
+    href: "/services/figy-man",
+    linkLabel: "About Figy Man",
   },
   {
     id: "claude-code",
     title: "Claude Code, with projects",
     body: "A child window for the claude CLI where a project is a primary folder plus any extras — and switching projects never kills the conversation you left running.",
-    href: "/features/claude-code",
+    href: "/services/claude-code",
     linkLabel: "About the Claude window",
   },
   {
     id: "drawing",
     title: "Sketch it before you build it",
     body: "An Excalidraw canvas beside a rich-text notes pane, saved as a named project and autosaved as you draw.",
-    href: "/features/drawing",
-    linkLabel: "About drawing projects",
+    href: "/services/figy-drawing",
+    linkLabel: "About Figy Drawing",
   },
   {
     id: "panes",
     title: "Four panes, one tab, zero mouse",
     body: "Split horizontally and vertically up to four ways. Every pane is a real PTY with its own working directory and its own autocomplete.",
-    href: "/features/terminal",
-    linkLabel: "The terminal underneath",
+    href: "/services/figy-terminal",
+    linkLabel: "About Figy Terminal",
   },
   {
     id: "history",
     title: "Every command you have ever run",
     body: "Fuzzy-search your shell history in a floating panel, then pin it picture-in-picture while you keep typing.",
-    href: "/features/terminal",
-    linkLabel: "The terminal underneath",
+    href: "/services/figy-terminal",
+    linkLabel: "About Figy Terminal",
   },
   {
     id: "browser",
     title: "Docs beside the command, not behind it",
     body: "A native child webview with real tabs and an address bar, so documentation lives one shortcut away — and sites that refuse to be framed still load.",
-    href: "/features/browser",
-    linkLabel: "About the browser",
+    href: "/services/figy-browser",
+    linkLabel: "About Figy Browser",
   },
 ];
 
@@ -102,16 +102,16 @@ export default function HomePage() {
       <Hero />
       <Pillars />
 
-      <Section id="features">
+      <Section id="services">
         <SectionHeading
-          eyebrow="Features"
-          title="Nine tools, one window, no tab-switching"
-          body="Autocomplete is the headline. The rest of the workbench — an editor with git and language servers, a REST client, a Claude Code window, a drawing board and a browser — is behind one shortcut each, and none of it loads until you open it."
+          eyebrow="Services"
+          title="Seven services, one window, no tab-switching"
+          body="Figy Harness, Figy Terminal, Figy Code Editor, Figy Man, Figy Drawing, Figy Browser and the Claude Code window — each behind one shortcut, and none of it loaded until you open it."
         />
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <FeatureCard key={feature.slug} feature={feature} />
+          {services.map((service) => (
+            <ServiceCard key={service.slug} service={service} />
           ))}
         </ul>
       </Section>
@@ -125,47 +125,54 @@ export default function HomePage() {
         <Showcase items={showcase} />
       </Section>
 
-      {/* The Fig story, condensed, with the full table one click away. */}
+      {/*
+        The proof for the claim in the hero.
+
+        Built from the `services` catalogue rather than a hand-written list, so
+        a tool cannot be added to the app, given a page, and then quietly left
+        out of the one section whose whole argument is "everything".
+      */}
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
               align="left"
-              eyebrow="FigyTerm vs Fig"
-              title="The Fig alternative that outlived Fig"
-              body="Fig was acquired by AWS and its standalone autocomplete was retired, taking a much-loved workflow with it. FigyTerm rebuilds that experience as a full terminal — spec-compatible, offline, open source, and on all three platforms rather than one."
+              eyebrow="One flow"
+              title="Everything developers need. One flow."
+              body="Not a terminal with plugins bolted on, and not a browser tab per tool. Seven services in one native window, one shortcut each, one set of projects — and nothing loaded until the moment you open it."
             />
             <div className="mt-8">
-              <LinkButton href="/fig-alternative" variant="secondary" icon="arrow-right">
-                See the full comparison
+              <LinkButton href="/services" variant="secondary" icon="arrow-right">
+                See what&apos;s inside
               </LinkButton>
             </div>
           </div>
 
-          <dl className="grid gap-px overflow-hidden rounded-2xl border border-edge bg-edge sm:grid-cols-2">
-            {[
-              { k: "Platforms", figy: "macOS, Linux, Windows", fig: "macOS only" },
-              { k: "Autocomplete", figy: "Active", fig: "Discontinued" },
-              { k: "Account", figy: "Never", fig: "Required" },
-              { k: "Offline", figy: "Always", fig: "No" },
-            ].map((row) => (
-              <div key={row.k} className="bg-panel/70 p-5">
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-fg-subtle">
-                  {row.k}
-                </dt>
-                <dd className="mt-3 space-y-1.5">
-                  <span className="flex items-center gap-2 text-sm text-fg">
-                    <span className="size-1.5 rounded-full bg-brand" />
-                    {row.figy}
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-edge bg-edge sm:grid-cols-2">
+            {services.map((service) => (
+              <li key={service.slug} className="bg-panel/70 p-5">
+                <Link href={`/services/${service.slug}`} className="group block">
+                  <span className="flex items-center gap-2.5">
+                    <span style={{ color: service.accent }}>
+                      <Icon name={service.icon} className="size-4" />
+                    </span>
+                    <span className="text-sm font-medium text-fg transition-colors group-hover:text-brand">
+                      {service.navLabel}
+                    </span>
                   </span>
-                  <span className="flex items-center gap-2 text-sm text-fg-subtle">
-                    <span className="size-1.5 rounded-full bg-edge-strong" />
-                    {row.fig}
-                  </span>
-                </dd>
-              </div>
+                  {service.shortcut ? (
+                    <kbd className="mt-3 inline-block rounded-md border border-edge bg-panel-2 px-2 py-1 font-mono text-[11px] text-fg-subtle">
+                      {service.shortcut.mac}
+                    </kbd>
+                  ) : (
+                    <span className="mt-3 inline-block text-[11px] text-fg-subtle">
+                      Always on
+                    </span>
+                  )}
+                </Link>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </Section>
 
@@ -210,7 +217,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Install"
             title="Running in under a minute"
-            body="One command on macOS, one on Linux, one installer on Windows. You install once — FigyTerm updates itself from then on."
+            body="One command on macOS, one on Linux, one installer on Windows. You install once — Figylo updates itself from then on."
           />
           <CopyCommand
             command={site.installCommands.macos}

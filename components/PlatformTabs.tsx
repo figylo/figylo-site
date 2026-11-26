@@ -75,7 +75,7 @@ export function PlatformTabs({
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 selected
                   ? "bg-brand text-white shadow-lg shadow-brand/25"
-                  : "text-fg-muted hover:bg-white/[0.04] hover:text-fg"
+                  : "text-fg-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
               <Icon name={tab.icon} className="size-4" />

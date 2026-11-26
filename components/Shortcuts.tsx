@@ -28,12 +28,15 @@ export function ShortcutLegend() {
 
 export function ShortcutTables({
   columns = "lg:grid-cols-3",
+  groups = shortcutGroups,
 }: {
   columns?: string;
+  /** Defaults to every group — the tab strip passes a filtered subset. */
+  groups?: readonly (typeof shortcutGroups)[number][];
 }) {
   return (
     <div className={`grid gap-4 sm:grid-cols-2 ${columns}`}>
-      {shortcutGroups.map((group) => (
+      {groups.map((group) => (
         <div
           key={group.group}
           className="rounded-2xl border border-edge bg-panel/50 p-5 ring-edge"
@@ -45,7 +48,7 @@ export function ShortcutTables({
             {group.items.map((item) => (
               <div
                 key={item.action}
-                className="rounded-lg px-2 py-2 transition-colors hover:bg-white/[0.03]"
+                className="rounded-lg px-2 py-2 transition-colors hover:bg-surface-hover"
               >
                 <dt className="text-sm text-fg-muted">{item.action}</dt>
                 <dd className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -80,7 +83,7 @@ export function ShortcutRationale() {
       <code className="font-mono text-fg-muted">Ctrl D</code> is EOF,{" "}
       <code className="font-mono text-fg-muted">Ctrl R</code> is reverse-search.
       Taking those would break the terminal to decorate the app around it, so
-      FigyTerm does what GNOME Terminal, Konsole and Windows Terminal do. The
+      Figylo does what GNOME Terminal, Konsole and Windows Terminal do. The
       code editor is the exception: no shell has focus inside it, so the usual
       editor chords are free to mean what they mean everywhere else.
     </p>

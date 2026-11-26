@@ -4,7 +4,7 @@ import { LinkButton } from "./Button";
 import { CopyCommand } from "./CopyCommand";
 import { TerminalDemo } from "./TerminalDemo";
 import { site, stats } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 
 export function Hero() {
   return (
@@ -12,35 +12,33 @@ export function Hero() {
       {/* Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(80%_60%_at_50%_0%,black,transparent)]" />
-        <div className="absolute left-1/2 top-[-18rem] size-[46rem] -translate-x-1/2 animate-drift rounded-full bg-brand/20 blur-[140px]" />
-        <div className="absolute right-[-10rem] top-[6rem] size-[28rem] rounded-full bg-violet/12 blur-[120px]" />
+        <div className="absolute left-1/2 top-[-18rem] size-[46rem] -translate-x-1/2 animate-drift glow-brand rounded-full blur-[140px]" />
+        <div className="absolute right-[-10rem] top-[6rem] size-[28rem] glow-violet rounded-full blur-[120px]" />
       </div>
 
       <div className="container-page">
         <div className="mx-auto max-w-3xl text-center">
-          <Link
-            href="/fig-alternative"
-            className="inline-flex items-center gap-2 rounded-full border border-edge bg-panel/70 px-3.5 py-1.5 text-xs text-fg-muted ring-edge transition-colors hover:border-edge-strong hover:text-fg"
-          >
-            <span className="size-1.5 rounded-full bg-term-green" />
-            Fig shut down. FigyTerm picks up where it left off.
-            <Icon name="arrow-right" className="size-3.5" />
-          </Link>
-
           {/*
-            The brand name belongs in the H1. Without it the page's strongest
-            heading never said what the product is called, which — given the
-            name is one letter from Fig's own `figterm` — left engines to guess,
-            and they guessed Fig. "Autocomplete superpowers" keeps its place as
-            the lede directly underneath.
+            The category line, set as a label rather than a headline.
+
+            This is what lets the H1 be a brand line without the page losing
+            its keywords: "AI-native developer workspace" is the term people
+            search for, and it sits in the first element on the page, directly
+            above the H1. The brand line converts whoever has already arrived;
+            this is what tells them — and a crawler — what they arrived at.
           */}
+          <p className="inline-flex items-center gap-2 rounded-full border border-edge bg-panel/70 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-fg-muted">
+            <span className="size-1.5 rounded-full bg-term-green" />
+            {site.tagline}
+          </p>
+
           <h1 className="mt-7 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-            FigyTerm — the open-source{" "}
-            <span className="text-gradient">Fig alternative</span>
+            Your workspace.{" "}
+            <span className="text-gradient">Your way.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-lg font-medium text-fg sm:text-xl">
-            The terminal with autocomplete superpowers.
+            {site.proofLine}
           </p>
 
           {/* Named platforms, not just "cross-platform" — the three words are
@@ -63,18 +61,18 @@ export function Hero() {
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-            IDE-level completions for{" "}
+            An <strong className="font-medium text-fg">AI agent</strong> that
+            works where you work, a terminal with IDE-level completions for{" "}
             <strong className="font-medium text-fg">git</strong>,{" "}
-            <strong className="font-medium text-fg">docker</strong>,{" "}
-            <strong className="font-medium text-fg">npm</strong> and more — then
-            a code editor, an API client, a Claude Code window and a drawing
-            board, each one shortcut away. Free, open source, and it never
-            phones home.
+            <strong className="font-medium text-fg">docker</strong> and{" "}
+            <strong className="font-medium text-fg">npm</strong>, then a code
+            editor, an API client and a drawing board — each one shortcut away.
+            Free, open source, and it never phones home.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <LinkButton href="/download" icon="download" className="px-6 py-3.5" full>
-              Download FigyTerm
+              Download {site.name}
             </LinkButton>
             <LinkButton
               href={site.repo}
@@ -109,23 +107,23 @@ export function Hero() {
         <div className="relative mx-auto mt-16 max-w-4xl animate-fade-up">
           <div
             aria-hidden="true"
-            className="absolute -inset-x-8 -top-6 bottom-0 -z-10 rounded-[2rem] bg-gradient-to-b from-brand/25 to-transparent blur-3xl"
+            className="absolute -inset-x-8 -top-6 bottom-0 -z-10 rounded-[2rem] glow-brand blur-3xl"
           />
           <TerminalDemo />
         </div>
 
         {/* What's in the window, as a row of links rather than a claim */}
         <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-2">
-          {features.map((feature) => (
-            <li key={feature.slug}>
+          {services.map((service) => (
+            <li key={service.slug}>
               <Link
-                href={`/features/${feature.slug}`}
+                href={`/services/${service.slug}`}
                 className="inline-flex items-center gap-2 rounded-full border border-edge bg-panel/50 px-3.5 py-2 text-xs text-fg-muted transition-colors hover:border-edge-strong hover:text-fg"
               >
-                <span style={{ color: feature.accent }}>
-                  <Icon name={feature.icon} className="size-3.5" />
+                <span style={{ color: service.accent }}>
+                  <Icon name={service.icon} className="size-3.5" />
                 </span>
-                {feature.navLabel}
+                {service.navLabel}
               </Link>
             </li>
           ))}

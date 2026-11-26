@@ -1,6 +1,6 @@
 import { renderOgCard, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 
-export const alt = "FigyTerm — Built for hands that never leave the keys";
+export const alt = "Figylo — Built for hands that never leave the keys";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

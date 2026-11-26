@@ -44,7 +44,7 @@ export function Showcase({ items }: { items: ShowcaseItem[] }) {
     <>
       <div
         role="tablist"
-        aria-label="FigyTerm screenshots"
+        aria-label="Figylo screenshots"
         onKeyDown={onKeyDown}
         className="mx-auto mt-12 flex max-w-4xl snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >

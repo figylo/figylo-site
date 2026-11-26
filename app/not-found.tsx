@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { LinkButton } from "@/components/Button";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -14,7 +14,7 @@ export default function NotFound() {
     <section className="relative overflow-hidden py-32 sm:py-40">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]" />
-        <div className="absolute left-1/2 top-[-20rem] size-[36rem] -translate-x-1/2 rounded-full bg-brand/15 blur-[130px]" />
+        <div className="absolute left-1/2 top-[-20rem] size-[36rem] -translate-x-1/2 glow-brand rounded-full blur-[130px]" />
       </div>
 
       <div className="container-page">
@@ -38,23 +38,23 @@ export default function NotFound() {
             <LinkButton href="/" icon="arrow-left" full>
               Back home
             </LinkButton>
-            <LinkButton href="/features" variant="secondary" full>
-              Browse the features
+            <LinkButton href="/services" variant="secondary" full>
+              Browse the services
             </LinkButton>
           </div>
         </div>
 
         <ul className="mx-auto mt-14 flex max-w-3xl flex-wrap items-center justify-center gap-2">
-          {features.map((feature) => (
-            <li key={feature.slug}>
+          {services.map((service) => (
+            <li key={service.slug}>
               <Link
-                href={`/features/${feature.slug}`}
+                href={`/services/${service.slug}`}
                 className="inline-flex items-center gap-2 rounded-full border border-edge bg-panel/50 px-3.5 py-2 text-xs text-fg-muted transition-colors hover:border-edge-strong hover:text-fg"
               >
-                <span style={{ color: feature.accent }}>
-                  <Icon name={feature.icon} className="size-3.5" />
+                <span style={{ color: service.accent }}>
+                  <Icon name={service.icon} className="size-3.5" />
                 </span>
-                {feature.navLabel}
+                {service.navLabel}
               </Link>
             </li>
           ))}

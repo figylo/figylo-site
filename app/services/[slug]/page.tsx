@@ -10,20 +10,20 @@ import { LinkButton } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { Cta } from "@/components/Cta";
 import {
-  feature as findFeature,
-  features,
-  relatedFeatures,
-  type Feature,
-  type FeatureSection,
-} from "@/lib/features";
+  service as findService,
+  services,
+  relatedServices,
+  type Service,
+  type ServiceSection,
+} from "@/lib/services";
 import { site } from "@/lib/site";
 import { breadcrumbList, faqPage, graph, webPage } from "@/lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Every feature page is known at build time, so all of them are prerendered. */
+/** Every service page is known at build time, so all of them are prerendered. */
 export function generateStaticParams() {
-  return features.map((f) => ({ slug: f.slug }));
+  return services.map((f) => ({ slug: f.slug }));
 }
 
 /**
@@ -34,72 +34,72 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const feature = findFeature(slug);
-  if (!feature) return {};
+  const service = findService(slug);
+  if (!service) return {};
 
-  const path = `/features/${feature.slug}`;
+  const path = `/services/${service.slug}`;
   return {
-    title: feature.metaTitle,
-    description: feature.metaDescription,
-    keywords: feature.keywords,
+    title: service.metaTitle,
+    description: service.metaDescription,
+    keywords: service.keywords,
     alternates: { canonical: path },
     openGraph: {
       url: `${site.url}${path}`,
-      title: `${feature.metaTitle} · ${site.name}`,
-      description: feature.metaDescription,
+      title: `${service.metaTitle} · ${site.name}`,
+      description: service.metaDescription,
       type: "article",
     },
     twitter: {
-      title: `${feature.metaTitle} · ${site.name}`,
-      description: feature.metaDescription,
+      title: `${service.metaTitle} · ${site.name}`,
+      description: service.metaDescription,
     },
   };
 }
 
 export default async function FeaturePage({ params }: Props) {
   const { slug } = await params;
-  const feature = findFeature(slug);
-  if (!feature) notFound();
+  const service = findService(slug);
+  if (!service) notFound();
 
-  const path = `/features/${feature.slug}`;
+  const path = `/services/${service.slug}`;
   const crumbs = [
     { name: "Home", href: "/" },
-    { name: "Features", href: "/features" },
-    { name: feature.navLabel, href: path },
+    { name: "Services", href: "/services" },
+    { name: service.navLabel, href: path },
   ];
 
   return (
     /* One accent for the whole page — every `--accent` utility below reads it. */
-    <div style={{ "--accent": feature.accent } as React.CSSProperties}>
+    <div style={{ "--accent": service.accent } as React.CSSProperties}>
       <JsonLd
         data={graph(
           webPage({
             path,
-            name: feature.metaTitle,
-            description: feature.metaDescription,
+            name: service.metaTitle,
+            description: service.metaDescription,
           }),
           breadcrumbList(crumbs),
-          faqPage(feature.faqs, `${site.url}${path}#faq`),
+          faqPage(service.faqs, `${site.url}${path}#faq`),
         )}
       />
 
       <PageHeader
         crumbs={crumbs}
-        icon={feature.icon}
-        eyebrow={feature.navLabel}
-        badge={feature.badge}
-        title={feature.name}
-        lede={feature.tagline}
+        icon={service.icon}
+        eyebrow={service.navLabel}
+        badge={service.badge}
+        title={service.name}
+        lede={service.tagline}
         meta={
           <>
-            {feature.shortcut && (
+            {service.shortcut && (
               <span className="inline-flex items-center gap-2">
                 <kbd className="rounded-md border border-edge bg-panel-2 px-2 py-1 font-mono text-[11px] text-fg">
-                  {feature.shortcut.mac}
+                  {service.shortcut.mac}
                 </kbd>
                 <span aria-hidden="true">/</span>
                 <kbd className="rounded-md border border-edge bg-panel-2 px-2 py-1 font-mono text-[11px] text-fg">
-                  {feature.shortcut.other}
+                  {service.shortcut.other}
                 </kbd>
               </span>
             )}
@@ -117,17 +117,17 @@ export default async function FeaturePage({ params }: Props) {
         }
       >
         <LinkButton href="/download" icon="download">
-          Download FigyTerm
+          Download Figylo
         </LinkButton>
-        <LinkButton href="/features" variant="secondary" icon="arrow-left">
-          All features
+        <LinkButton href="/services" variant="secondary" icon="arrow-left">
+          All services
         </LinkButton>
       </PageHeader>
 
       {/* Hero capture, then the three things worth knowing about it. */}
       <div className="container-page pt-20 sm:pt-24">
         <Screenshot
-          id={feature.heroShot}
+          id={service.heroShot}
           priority
           sizes="(min-width: 1280px) 1100px, 100vw"
           className="mx-auto max-w-5xl"
@@ -136,7 +136,7 @@ export default async function FeaturePage({ params }: Props) {
 
       <Section bordered={false}>
         <ul className="grid gap-4 md:grid-cols-3">
-          {feature.highlights.map((highlight) => (
+          {service.highlights.map((highlight) => (
             <li
               key={highlight.title}
               className="rounded-2xl border border-edge bg-panel/50 p-6 ring-edge"
@@ -155,21 +155,21 @@ export default async function FeaturePage({ params }: Props) {
         </ul>
       </Section>
 
-      {feature.sections.map((section, i) => (
-        <FeatureSectionBlock key={section.heading} section={section} index={i} />
+      {service.sections.map((section, i) => (
+        <ServiceSectionBlock key={section.heading} section={section} index={i} />
       ))}
 
       <Section id="faq">
         <SectionHeading
           eyebrow="FAQ"
-          title={`${feature.navLabel}, in short`}
+          title={`${service.navLabel}, in short`}
         />
         <div className="mx-auto mt-12 max-w-3xl">
-          <FaqList faqs={feature.faqs} />
+          <FaqList faqs={service.faqs} />
         </div>
       </Section>
 
-      <Related feature={feature} />
+      <Related service={service} />
 
       <Cta />
     </div>
@@ -177,17 +177,17 @@ export default async function FeaturePage({ params }: Props) {
 }
 
 /**
- * One section of a feature page.
+ * One section of a service page.
  *
  * With a screenshot it is a two-column block that alternates side, so a page
  * of four sections reads as a column rather than a stack of identical rows.
  * Without one it stays a single measured column.
  */
-function FeatureSectionBlock({
+function ServiceSectionBlock({
   section,
   index,
 }: {
-  section: FeatureSection;
+  section: ServiceSection;
   index: number;
 }) {
   const body = (
@@ -249,13 +249,13 @@ function FeatureSectionBlock({
   );
 }
 
-function Related({ feature }: { feature: Feature }) {
-  const related = relatedFeatures(feature);
+function Related({ service }: { service: Service }) {
+  const related = relatedServices(service);
   if (!related.length) return null;
 
   return (
     <Section>
-      <SectionHeading eyebrow="Keep reading" title="Related features" />
+      <SectionHeading eyebrow="Keep reading" title="Related services" />
       <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
         {related.map((other) => (
           <li
@@ -263,7 +263,7 @@ function Related({ feature }: { feature: Feature }) {
             style={{ "--accent": other.accent } as React.CSSProperties}
           >
             <Link
-              href={`/features/${other.slug}`}
+              href={`/services/${other.slug}`}
               className="group flex h-full gap-4 rounded-2xl border border-edge bg-panel/50 p-5 ring-edge transition-colors hover:border-edge-strong hover:bg-panel"
             >
               <span className="text-accent border-accent bg-accent-soft mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border">

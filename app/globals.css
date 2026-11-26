@@ -1,24 +1,75 @@
 @import "tailwindcss";
 
+/*
+ * `dark:` means this site's dark mode, not the browser's.
+ *
+ * Tailwind's stock variant is `prefers-color-scheme` alone, which would
+ * disagree with the page whenever someone has forced a theme. This matches the
+ * two states the tokens actually key off: the system preference where nothing
+ * is forced, and `data-theme="dark"` anywhere up the tree.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *, :root:not([data-theme])) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"] *, [data-theme="dark"]) {
+    @slot;
+  }
+}
+
+/*
+ * ── Theme ───────────────────────────────────────────────────────────────────
+ *
+ * Every colour is a token, and the tokens are redefined per theme rather than
+ * per component. A component asks for `bg-panel` or `text-fg-muted` and gets
+ * the right value in either mode; nothing in the markup branches on the theme.
+ *
+ * The default is dark, matching the app's own chrome. Light is applied when
+ * the operating system asks for it, and either can be forced with
+ * `data-theme` on <html> — set by the toggle in the nav, and by the inline
+ * script in `layout.tsx` that runs before first paint so the page never
+ * flashes the wrong theme.
+ *
+ * `@theme` below holds the dark values, because that is what Tailwind reads to
+ * generate the utilities. The light overrides live in `@layer base`, where
+ * they re-point the same variables.
+ */
 @theme {
   /* Surfaces — matched to the app's own dark chrome */
-  --color-canvas: #07070a;
-  --color-panel: #0c0c11;
-  --color-panel-2: #101017;
-  --color-edge: #1d1d27;
-  --color-edge-strong: #2b2b3a;
+  --color-canvas: #08080c;
+  --color-panel: #0e0f15;
+  --color-panel-2: #14151d;
+  --color-edge: #22242e;
+  --color-edge-strong: #32353f;
 
   /* Type */
-  --color-fg: #ecedf2;
-  --color-fg-muted: #9698a8;
-  --color-fg-subtle: #6b6d7d;
+  --color-fg: #f1f2f6;
+  --color-fg-muted: #9ca1b0;
+  --color-fg-subtle: #6e7384;
 
   /* Accents */
   --color-brand: #6366f1;
-  --color-brand-bright: #818cf8;
+  --color-brand-bright: #868ef9;
   --color-brand-deep: #4338ca;
   --color-violet: #a855f7;
   --color-term-green: #4ade80;
+
+  /*
+   * Theme-dependent values that are not plain surface colours: a hover wash, a
+   * grid line, a panel shadow, a selection. Each is a token for the same
+   * reason the colours are — `hover:bg-white/5` is invisible on a white page.
+   */
+  --color-surface-hover: oklch(1 0 0 / 0.045);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --ring-edge-inset: rgba(255, 255, 255, 0.06);
+  --ring-edge-shadow: rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --selection-bg: color-mix(in oklab, #6366f1 40%, transparent);
+  --selection-fg: #fff;
+  /* Hero and CTA wash. Light mode wants far less of it — see below. */
+  --glow-strength: 0.2;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
@@ -78,6 +129,117 @@
      * component threading the value through as a prop.
      */
     --accent: var(--color-brand-bright);
+    color-scheme: dark;
+  }
+
+  /*
+   * ── Light ────────────────────────────────────────────────────────────────
+   *
+   * Not an inversion. A light page needs more than swapped greys: the brand
+   * indigo darkens to stay legible on white, the lit-edge highlight becomes a
+   * real shadow instead of a white inset, and the hero's glow drops to a
+   * quarter of its strength before it reads as a smudge rather than as light.
+   *
+   * Applied when the system asks for it and nothing has been forced.
+   */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+    color-scheme: light;
+
+    --color-canvas: #ffffff;
+    --color-panel: #fafbfd;
+    --color-panel-2: #f1f3f8;
+    --color-edge: #e4e7ef;
+    --color-edge-strong: #ccd2de;
+
+    --color-fg: #0e1016;
+    --color-fg-muted: #51596b;
+    --color-fg-subtle: #767e90;
+
+    --color-brand: #4f46e5;
+    --color-brand-bright: #4f46e5;
+    --color-brand-deep: #3730a3;
+    --color-violet: #7c3aed;
+    --color-term-green: #15803d;
+
+    --color-surface-hover: oklch(0 0 0 / 0.04);
+    --grid-line: rgba(9, 9, 15, 0.05);
+    --ring-edge-inset: rgba(255, 255, 255, 0.9);
+    --ring-edge-shadow: rgba(15, 23, 42, 0.06);
+    --shadow-panel: 0 24px 50px -28px rgba(15, 23, 42, 0.28);
+    --selection-bg: color-mix(in oklab, #4f46e5 22%, transparent);
+    --selection-fg: #0e1016;
+    --glow-strength: 0.05;
+    }
+  }
+
+  /*
+   * ── Forced ───────────────────────────────────────────────────────────────
+   *
+   * `data-theme` is matched on any element rather than only on :root, which
+   * is what lets a subtree pin its own theme. The terminal demo uses that: a
+   * terminal is dark in both themes, and its text colours are the same tokens
+   * as everything else, so it carries `data-theme="dark"` and keeps them.
+   *
+   * On <html> the same attribute is what the nav's toggle sets, and what the
+   * inline script in `layout.tsx` restores before first paint.
+   */
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --color-canvas: #ffffff;
+    --color-panel: #fafbfd;
+    --color-panel-2: #f1f3f8;
+    --color-edge: #e4e7ef;
+    --color-edge-strong: #ccd2de;
+
+    --color-fg: #0e1016;
+    --color-fg-muted: #51596b;
+    --color-fg-subtle: #767e90;
+
+    --color-brand: #4f46e5;
+    --color-brand-bright: #4f46e5;
+    --color-brand-deep: #3730a3;
+    --color-violet: #7c3aed;
+    --color-term-green: #15803d;
+
+    --color-surface-hover: oklch(0 0 0 / 0.04);
+    --grid-line: rgba(9, 9, 15, 0.05);
+    --ring-edge-inset: rgba(255, 255, 255, 0.9);
+    --ring-edge-shadow: rgba(15, 23, 42, 0.06);
+    --shadow-panel: 0 24px 50px -28px rgba(15, 23, 42, 0.28);
+    --selection-bg: color-mix(in oklab, #4f46e5 22%, transparent);
+    --selection-fg: #0e1016;
+    --glow-strength: 0.05;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-canvas: #08080c;
+    --color-panel: #0e0f15;
+    --color-panel-2: #14151d;
+    --color-edge: #22242e;
+    --color-edge-strong: #32353f;
+
+    --color-fg: #f1f2f6;
+    --color-fg-muted: #9ca1b0;
+    --color-fg-subtle: #6e7384;
+
+    --color-brand: #6366f1;
+    --color-brand-bright: #868ef9;
+    --color-brand-deep: #4338ca;
+    --color-violet: #a855f7;
+    --color-term-green: #4ade80;
+
+    --color-surface-hover: oklch(1 0 0 / 0.045);
+    --grid-line: rgba(255, 255, 255, 0.035);
+    --ring-edge-inset: rgba(255, 255, 255, 0.06);
+    --ring-edge-shadow: rgba(0, 0, 0, 0.4);
+    --shadow-panel: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+    --selection-bg: color-mix(in oklab, #6366f1 40%, transparent);
+    --selection-fg: #fff;
+    --glow-strength: 0.2;
   }
 
   html {
@@ -96,8 +258,8 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-brand) 40%, transparent);
-    color: #fff;
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   :focus-visible {
@@ -143,9 +305,46 @@
 /* Faint blueprint grid used behind heroes, CTAs and screenshot placeholders */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/*
+ * The coloured wash behind the hero and the CTA.
+ *
+ * It was a `bg-brand/20` div with a 140px blur, which is right on a near-black
+ * page and a grey smear on a white one. Driving the alpha from
+ * `--glow-strength` keeps the same shape in both themes at the strength each
+ * one can carry.
+ */
+@utility glow-brand {
+  background-color: color-mix(
+    in oklab,
+    var(--color-brand) calc(var(--glow-strength) * 100%),
+    transparent
+  );
+}
+
+@utility glow-violet {
+  background-color: color-mix(
+    in oklab,
+    var(--color-violet) calc(var(--glow-strength) * 60%),
+    transparent
+  );
+}
+
+@utility glow-accent {
+  background-color: color-mix(
+    in oklab,
+    var(--accent) calc(var(--glow-strength) * 110%),
+    transparent
+  );
+}
+
+/* Deep shadow for raised panels — a lifted card in light, a hole in dark. */
+@utility shadow-panel {
+  box-shadow: var(--shadow-panel);
 }
 
 @utility text-gradient {
@@ -160,11 +359,11 @@
   color: transparent;
 }
 
-/* Hairline border that reads as a lit edge on dark panels */
+/* Hairline edge: a lit top edge on dark panels, a soft lift on light ones */
 @utility ring-edge {
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 0 var(--ring-edge-inset),
+    0 1px 2px 0 var(--ring-edge-shadow);
 }
 
 /* ── Accent-driven helpers ──────────────────────────────────────────────────

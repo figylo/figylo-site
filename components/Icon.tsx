@@ -7,6 +7,8 @@
  * a set.
  */
 type IconName =
+  | "sun"
+  | "moon"
   | "sparkles"
   | "puzzle"
   | "columns"
@@ -241,6 +243,13 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   download: <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />,
 };
 
 export function Icon({

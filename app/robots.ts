@@ -7,9 +7,9 @@ import { site } from "@/lib/site";
  *
  * The AI crawlers are then named explicitly anyway. Not because the wildcard
  * misses them — it doesn't — but because several of them are increasingly
- * blocked by default at the CDN or by copied-in boilerplate, and an assistant
- * asked "what is FigyTerm?" currently answers about Fig. Being retrievable is
- * the whole point here, so the permission is stated rather than implied.
+ * blocked by default at the CDN or by copied-in boilerplate. Being retrievable
+ * by the things people now ask about software is the whole point here, so the
+ * permission is stated rather than implied.
  */
 const aiCrawlers = [
   // OpenAI: training, search index, and live user-initiated fetches

@@ -126,7 +126,7 @@ export async function renderOgCard({
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 10, height: 10, borderRadius: 999, background: accent }} />
-            figyterm.code4mk.org
+            {site.name}
           </div>
           <div>·</div>
           <div>{footer}</div>

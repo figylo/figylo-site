@@ -27,7 +27,7 @@ function Card({
       {featured && (
         <div
           aria-hidden="true"
-          className="absolute -right-20 -top-20 size-56 rounded-full bg-brand/15 blur-3xl"
+          className="absolute -right-20 -top-20 size-56 glow-brand rounded-full blur-3xl"
         />
       )}
       <div className="flex items-center gap-3">
@@ -116,8 +116,8 @@ function MacOsPanel() {
         </a>
         <p className="mt-3 text-xs leading-relaxed text-fg-subtle">
           You should read anything you pipe to a shell. This one touches a temp
-          directory and <code className="font-mono">FigyTerm.app</code>, nothing
-          else.
+          directory and the app bundle in <code className="font-mono">/Applications</code>,
+          nothing else.
         </p>
       </Card>
 
@@ -131,21 +131,21 @@ function MacOsPanel() {
             </>,
             <>
               Open the <code className="font-mono text-fg">.dmg</code> and drag{" "}
-              <strong className="font-medium text-fg">FigyTerm</strong> into{" "}
+              the app into{" "}
               <strong className="font-medium text-fg">Applications</strong>.
             </>,
             <>
               Clear the quarantine flag macOS added during the download:
               <code className="mt-2 block overflow-x-auto rounded-lg border border-edge bg-canvas px-3 py-2 font-mono text-[12px] text-term-green">
-                xattr -cr /Applications/FigyTerm.app
+                xattr -cr /Applications/Figy*.app
               </code>
             </>,
-            <>Launch FigyTerm.</>,
+            <>Launch Figylo.</>,
           ]}
         />
 
         <Note label="Why step 3?">
-          FigyTerm isn&apos;t signed with a paid Apple Developer ID, so macOS
+          Figylo isn&apos;t signed with a paid Apple Developer ID, so macOS
           quarantines browser downloads and reports the app as
           &ldquo;damaged&rdquo;. Quarantine is set by the downloading app —
           browsers set it, <code className="font-mono">curl</code>{" "}
@@ -195,9 +195,9 @@ function LinuxPanel() {
         <pre className="mt-5 overflow-x-auto rounded-xl border border-edge bg-canvas p-4 font-mono text-[12.5px] leading-relaxed text-fg-muted">
           <code>
             <span className="text-term-green">sudo</span> apt install
-            ./FigyTerm_*_amd64.deb{"\n"}
+            ./Figy*_amd64.deb{"\n"}
             <span className="text-term-green">sudo</span> dnf install
-            ./FigyTerm-*.x86_64.rpm
+            ./Figy*.x86_64.rpm
           </code>
         </pre>
 
@@ -205,7 +205,7 @@ function LinuxPanel() {
           a <code className="font-mono">.deb</code> or{" "}
           <code className="font-mono">.rpm</code> install belongs to{" "}
           <code className="font-mono">apt</code>/<code className="font-mono">dnf</code>,
-          so FigyTerm won&apos;t rewrite files it doesn&apos;t own — it tells you
+          so Figylo won&apos;t rewrite files it doesn&apos;t own — it tells you
           a new version exists and leaves the install to you. The AppImage is the
           one that updates itself.
         </Note>
@@ -226,7 +226,7 @@ function WindowsPanel() {
       <Card icon="download" title="Installer" badge="Recommended" featured>
         <p className="mt-5 text-sm leading-relaxed text-fg-muted">
           Download{" "}
-          <code className="font-mono text-fg">FigyTerm_*_x64-setup.exe</code>{" "}
+          <code className="font-mono text-fg">Figy*_x64-setup.exe</code>{" "}
           from {releasesLink} and run it. It installs for the current user under{" "}
           <code className="font-mono text-fg">%LOCALAPPDATA%</code>, needs no
           administrator rights, and updates itself from then on.
@@ -254,7 +254,7 @@ function WindowsPanel() {
 
       <Card icon="shield" title="MSI" badge="Managed deployment">
         <p className="mt-5 text-sm leading-relaxed text-fg-muted">
-          <code className="font-mono text-fg">FigyTerm_*_x64_en-US.msi</code> is
+          <code className="font-mono text-fg">Figy*_x64_en-US.msi</code> is
           published for Group Policy or Intune. It installs per-machine and{" "}
           <strong className="font-medium text-fg">does not self-update</strong> —
           a managed install stays managed by whatever pushed it.
@@ -266,7 +266,7 @@ function WindowsPanel() {
           PowerShell, otherwise <code className="font-mono">cmd.exe</code>.
           Command history comes from PSReadLine, so{" "}
           <code className="font-mono">cmd</code> sessions have none — that&apos;s
-          a cmd limitation, not a FigyTerm one.
+          a cmd limitation, not a Figylo one.
         </Note>
 
         <Note label="Requirements:">
@@ -304,9 +304,9 @@ export function InstallGuide() {
           </div>
           <pre className="overflow-x-auto rounded-xl border border-edge bg-canvas p-4 font-mono text-[12.5px] leading-relaxed text-fg-muted">
             <code>
-              <span className="text-term-green">git</span> clone {site.repo}.git
+              <span className="text-term-green">git</span> clone {site.repo}.git figylo
               {"\n"}
-              <span className="text-term-green">cd</span> figyterm{"\n"}
+              <span className="text-term-green">cd</span> figylo{"\n"}
               <span className="text-term-green">npm</span> install{"\n"}
               <span className="text-term-green">npm</span> run tauri build
             </code>

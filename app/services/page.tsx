@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { FeatureCard } from "@/components/FeatureCard";
+import { ServiceCard } from "@/components/ServiceCard";
 import { Section, SectionHeading } from "@/components/SectionHeading";
 import { Icon } from "@/components/Icon";
 import { LinkButton } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { Cta } from "@/components/Cta";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { breadcrumbList, graph, itemList, webPage } from "@/lib/jsonld";
 
-const title = "Features";
+const title = "Services";
 const description =
-  "Everything FigyTerm does: IDE-level autocomplete, a code editor with git and language servers, a REST API client, a Claude Code window, a drawing board, an embedded browser, split panes, history search and a live system monitor.";
+  "The seven services inside Figylo: Figy Harness, Figy Terminal, Figy Code Editor, Figy Man, Figy Drawing, Figy Browser and the Claude Code window. One window, one shortcut each.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/features" },
+  alternates: { canonical: "/services" },
   openGraph: {
-    url: `${site.url}/features`,
+    url: `${site.url}/services`,
     title: `${title} · ${site.name}`,
     description,
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 const crumbs = [
   { name: "Home", href: "/" },
-  { name: "Features", href: "/features" },
+  { name: "Services", href: "/services" },
 ];
 
 /** The claim the page has to keep, stated once. */
@@ -54,14 +54,14 @@ export default function FeaturesPage() {
     <>
       <JsonLd
         data={graph(
-          webPage({ path: "/features", name: title, description }),
+          webPage({ path: "/services", name: title, description }),
           breadcrumbList(crumbs),
           itemList(
-            "FigyTerm features",
-            features.map((f) => ({
+            "Figylo services",
+            services.map((f) => ({
               name: f.name,
               description: f.summary,
-              href: `/features/${f.slug}`,
+              href: `/services/${f.slug}`,
             })),
           ),
         )}
@@ -69,17 +69,17 @@ export default function FeaturesPage() {
 
       <PageHeader
         crumbs={crumbs}
-        eyebrow="Features"
+        eyebrow="Services"
         title={
           <>
-            A terminal that brought its{" "}
-            <span className="text-gradient">whole workbench</span>
+            Seven services.{" "}
+            <span className="text-gradient">One window.</span>
           </>
         }
-        lede="FigyTerm started as a Fig alternative — IDE-level completions for the command line. It is now the editor, the API client, the agent window, the browser and the sketchpad as well, each behind one shortcut, none of them loaded until you ask."
+        lede="Everything developers need. One flow. Figy Harness, Figy Terminal, Figy Code Editor, Figy Man, Figy Drawing, Figy Browser and the Claude Code window — each behind one shortcut, none of them loaded until you ask."
       >
         <LinkButton href="/download" icon="download">
-          Download FigyTerm
+          Download Figylo
         </LinkButton>
         <LinkButton href="/shortcuts" variant="secondary">
           See every shortcut
@@ -88,16 +88,17 @@ export default function FeaturesPage() {
 
       <Section bordered={false}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <FeatureCard key={feature.slug} feature={feature} />
+          {services.map((service) => (
+            <ServiceCard key={service.slug} service={service} />
           ))}
         </ul>
       </Section>
 
+
       <Section>
         <SectionHeading
           eyebrow="How it holds together"
-          title="Six panels and a terminal that still starts instantly"
+          title="Seven services and a terminal that still starts instantly"
           body="Bolting an IDE's worth of panels onto a terminal is the easy way to make a slow terminal. Three rules stop that happening."
         />
         <div className="mt-14 grid gap-10 md:grid-cols-3">

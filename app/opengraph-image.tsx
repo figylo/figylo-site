@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
               letterSpacing: -0.5,
             }}
           >
-            FigyTerm
+            Figylo
           </div>
         </div>
 
@@ -65,7 +65,7 @@ export default async function OpengraphImage() {
               maxWidth: 950,
             }}
           >
-            FigyTerm — the
+            Your workspace.
           </div>
           <div
             style={{
@@ -76,7 +76,7 @@ export default async function OpengraphImage() {
               letterSpacing: -2.4,
             }}
           >
-            open-source Fig alternative
+            Your way.
           </div>
           <div
             style={{
@@ -86,8 +86,9 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            IDE-level terminal autocomplete, Fig-compatible specs, fully
-            local. Plus an editor, an API client and a Claude Code window.
+            The AI-native developer workspace. An AI agent window, a terminal
+            with IDE-level autocomplete, an editor, git and an API client —
+            one window, fully local.
           </div>
         </div>
 

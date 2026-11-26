@@ -107,7 +107,16 @@ export function TerminalDemo() {
   const popupOpen = complete || queryShown.length > 0;
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-edge bg-[#0a0a0e] shadow-2xl shadow-black/60 ring-edge">
+    /*
+      Pinned dark in both themes. A terminal is dark — a white one would be a
+      picture of a different product — and every colour inside this component
+      is a theme token, so without this the text would follow the page into
+      light mode and vanish against the black panel below.
+    */
+    <div
+      data-theme="dark"
+      className="relative overflow-hidden rounded-xl border border-edge bg-[#0a0a0e] shadow-panel ring-edge"
+    >
       {/* Title bar */}
       <div className="flex items-center gap-2 border-b border-edge/70 px-4 py-3">
         <span className="flex gap-2" aria-hidden="true">
@@ -116,7 +125,7 @@ export function TerminalDemo() {
           <span className="size-3 rounded-full bg-[#28c840]" />
         </span>
         <span className="ml-2 text-xs font-semibold tracking-tight text-fg-muted">
-          FigyTerm
+          Figylo
         </span>
       </div>
 
@@ -159,7 +168,7 @@ export function TerminalDemo() {
 
         {/* Suggestion popup */}
         <div
-          className={`mt-3 ml-6 w-full max-w-[27rem] origin-top-left overflow-hidden rounded-xl border border-edge-strong bg-[#12121a]/95 shadow-2xl shadow-black/70 backdrop-blur transition-all duration-200 ${
+          className={`mt-3 ml-6 w-full max-w-[27rem] origin-top-left overflow-hidden rounded-xl border border-edge-strong bg-[#12121a]/95 shadow-panel backdrop-blur transition-all duration-200 ${
             popupOpen
               ? "translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"

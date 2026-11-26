@@ -1,8 +1,8 @@
 /**
  * Content that isn't tied to a single feature page: the spec catalogue, the
- * shortcut tables, the Fig comparison and the general FAQ.
+ * shortcut tables and the general FAQ.
  *
- * Per-feature FAQs live beside their feature in `lib/features.ts` and are
+ * Per-feature FAQs live beside their feature in `lib/services.ts` and are
  * merged into the FAQ page from there, so a feature brings its own questions.
  */
 
@@ -30,9 +30,20 @@ export const specs = [
  * inside it, so the conventional editor chords — plain Ctrl+S, Ctrl+P, Ctrl+F —
  * are free to mean what they mean everywhere else.
  */
+/*
+ * Shortcuts, grouped as they are learned and tagged with the service they
+ * belong to.
+ *
+ * `service` is a slug from `lib/services.ts`, or "workspace" for the chords
+ * that belong to the window rather than to any one service — opening a panel,
+ * the command palette, settings. The tab strip on /shortcuts is built from
+ * whichever services actually appear here, so a service with no shortcuts
+ * yet simply has no tab, and gains one the day it gets its first chord.
+ */
 export const shortcutGroups = [
   {
     group: "Tabs & panes",
+    service: "figy-terminal",
     items: [
       { mac: "⌘ T", other: "Ctrl ⇧ T", action: "New tab" },
       { mac: "⌘ ⇧ T", other: "Ctrl ⌥ T", action: "New tab in same directory" },
@@ -47,6 +58,7 @@ export const shortcutGroups = [
   },
   {
     group: "Panels",
+    service: "workspace",
     items: [
       { mac: "⌘ ⇧ E", other: "Ctrl ⇧ E", action: "Code editor" },
       { mac: "⌘ ⇧ B", other: "Ctrl ⇧ B", action: "Browser" },
@@ -61,6 +73,7 @@ export const shortcutGroups = [
   },
   {
     group: "Search & shell",
+    service: "figy-terminal",
     items: [
       { mac: "⌘ F", other: "Ctrl ⇧ F", action: "Find in terminal" },
       { mac: "⌘ R", other: "Ctrl ⇧ R", action: "Search command history" },
@@ -74,6 +87,7 @@ export const shortcutGroups = [
   },
   {
     group: "Autocomplete",
+    service: "figy-terminal",
     items: [
       { mac: "Tab", other: "Tab", action: "Accept suggestion" },
       { mac: "↑ ↓", other: "↑ ↓", action: "Navigate suggestions" },
@@ -82,6 +96,7 @@ export const shortcutGroups = [
   },
   {
     group: "Code editor",
+    service: "figy-code-editor",
     items: [
       { mac: "⌘ S", other: "Ctrl S", action: "Save" },
       { mac: "⌥ ⌘ S", other: "Ctrl ⌥ S", action: "Save all" },
@@ -99,6 +114,7 @@ export const shortcutGroups = [
   },
   {
     group: "Code intelligence",
+    service: "figy-code-editor",
     items: [
       { mac: "F12", other: "F12", action: "Go to definition" },
       { mac: "⌥ ⌘ ↓", other: "F12", action: "Go to definition (alternate)" },
@@ -107,54 +123,22 @@ export const shortcutGroups = [
   },
 ] as const;
 
-export type ComparisonRow = {
-  feature: string;
-  figyterm: string | true | false;
-  fig: string | true | false;
-  builtin: string | true | false;
-};
+/*
+ * The Figylo-vs-Fig comparison table lived here and was retired with the Fig
+ * framing — its only consumer was `/fig-alternative`. If a comparison page
+ * returns it should be against what people are actually choosing between
+ * today (Warp, iTerm2, the built-in terminal), not against a product that
+ * shut down in 2024. See docs/figylo-rebrand.md §4.
+ */
 
-export const comparison: ComparisonRow[] = [
-  { feature: "Platforms", figyterm: "macOS, Linux, Windows", fig: "macOS", builtin: "macOS" },
-  { feature: "IDE-style autocomplete", figyterm: true, fig: "Discontinued", builtin: false },
-  { feature: "Works fully offline", figyterm: true, fig: false, builtin: true },
-  { feature: "Account required", figyterm: "Never", fig: "Yes", builtin: "Never" },
-  { feature: "Fig-format command specs", figyterm: true, fig: true, builtin: false },
-  { feature: "Split panes", figyterm: "Up to 4 per tab", fig: "—", builtin: true },
-  { feature: "Built-in code editor", figyterm: true, fig: false, builtin: false },
-  { feature: "Git staging & diff viewer", figyterm: true, fig: false, builtin: false },
-  { feature: "Language server support", figyterm: "Opt-in", fig: false, builtin: false },
-  { feature: "Embedded browser", figyterm: true, fig: false, builtin: false },
-  { feature: "REST API client", figyterm: true, fig: false, builtin: false },
-  { feature: "Claude Code window", figyterm: true, fig: false, builtin: false },
-  { feature: "Drawing board with notes", figyterm: true, fig: false, builtin: false },
-  { feature: "Command history fuzzy search", figyterm: true, fig: true, builtin: false },
-  { feature: "Live system monitor", figyterm: true, fig: false, builtin: false },
-  { feature: "Oh My Zsh theme picker", figyterm: "zsh platforms", fig: false, builtin: false },
-  { feature: "Open source", figyterm: "MIT", fig: false, builtin: false },
-  { feature: "Price", figyterm: "Free", fig: "Shut down", builtin: "Free" },
-];
-
-/** General questions. Feature-specific ones live with their feature. */
+/** General questions. Feature-specific ones live with their service. */
 export const faqs = [
   {
-    q: "What is FigyTerm?",
-    a: "FigyTerm is a free, open-source terminal for macOS, Linux and Windows that brings IDE-level autocomplete to the command line — and then the rest of the workbench: a code editor with git and language servers, a REST API client, a Claude Code window, a drawing board and an embedded browser. It is built with Tauri 2, Rust and React, and runs entirely on your machine.",
+    q: "What is Figylo?",
+    a: "Figylo is a free, open-source AI-native developer workspace for macOS, Linux and Windows. It puts an AI agent window, a native terminal with IDE-level autocomplete, a code editor with git and language servers, a REST API client, a drawing board and an embedded browser in a single window — one shortcut each, and all of it running on your own machine. It is built with Tauri 2, Rust and React.",
   },
   {
-    q: "Is FigyTerm the same as Fig or figterm?",
-    a: "No — they are three different things with confusingly similar names. FigyTerm is an independent, MIT-licensed terminal emulator by code4mk, built with Tauri 2, Rust and React, and unaffiliated with Fig or Amazon Web Services. Fig (withfig, fig.io) was a separate product, acquired by AWS in 2023 and sunset on 1 September 2024. figterm was Fig's shell integration shim, a component of that product. FigyTerm is a successor in spirit rather than a fork: the one real connection is that it reads the same completion spec format Fig used.",
-  },
-  {
-    q: "What happened to Fig, and what replaced it?",
-    a: "AWS acquired Fig in 2023. The standalone autocomplete app was sunset on 1 September 2024 and its capabilities were folded into Amazon Q Developer CLI. That left people who wanted a small, local, account-free autocomplete without one, which is the gap FigyTerm was built for — it reads the same spec format, so the community completions written for Fig still work.",
-  },
-  {
-    q: "Is FigyTerm a good Fig alternative?",
-    a: "Yes. Fig was acquired by AWS and its standalone autocomplete was discontinued, leaving a gap FigyTerm fills. FigyTerm reads the same spec format Fig used, so community command completions work here, and it does it without an account, a login or a network connection — on macOS, Linux and Windows rather than macOS alone.",
-  },
-  {
-    q: "Does FigyTerm send my commands anywhere?",
+    q: "Does Figylo send my commands anywhere?",
     a: "No. There is no telemetry, no analytics and no account system. Autocomplete is computed locally by the Rust backend, so your commands, paths and history never leave your machine. The only network request the app makes on its own is checking GitHub Releases for an update.",
   },
   {
@@ -163,7 +147,7 @@ export const faqs = [
   },
   {
     q: "Do all the features work on every platform?",
-    a: "Almost. Autocomplete, panes, tabs, history search, the system monitor, the command palette, the embedded browser, the code editor, the API client, the Claude Code window and the drawing board work everywhere. The one exception is the Oh My Zsh theme picker, which reads ~/.zshrc and so only applies where zsh does — macOS and Linux. On Windows the equivalent would be Oh My Posh, which FigyTerm doesn't manage yet.",
+    a: "Almost. Autocomplete, panes, tabs, history search, the system monitor, the command palette, the embedded browser, the code editor, the API client, the Claude Code window and the drawing board work everywhere. The one exception is the Oh My Zsh theme picker, which reads ~/.zshrc and so only applies where zsh does — macOS and Linux. On Windows the equivalent would be Oh My Posh, which Figylo doesn't manage yet.",
   },
   {
     q: "Does all of this make it slow to start?",
@@ -171,7 +155,7 @@ export const faqs = [
   },
   {
     q: "Which Linux package should I pick?",
-    a: "The AppImage, unless you specifically want your package manager in charge. It runs on any distro, needs no root, and it's the only Linux format FigyTerm's updater can replace in place. A .deb or .rpm install belongs to apt or dnf, so FigyTerm will tell you when a new version exists but leave installing it to you.",
+    a: "The AppImage, unless you specifically want your package manager in charge. It runs on any distro, needs no root, and it's the only Linux format Figylo's updater can replace in place. A .deb or .rpm install belongs to apt or dnf, so Figylo will tell you when a new version exists but leave installing it to you.",
   },
   {
     q: "Why does Windows say “Windows protected your PC”?",
@@ -179,19 +163,19 @@ export const faqs = [
   },
   {
     q: "Why does macOS say the app is damaged?",
-    a: "FigyTerm is not code-signed with a paid Apple Developer ID, so macOS quarantines it when a browser downloads it. Run xattr -cr /Applications/FigyTerm.app once and it opens normally. The install script avoids this entirely, because curl never sets the quarantine flag.",
+    a: "Figylo is not code-signed with a paid Apple Developer ID, so macOS quarantines it when a browser downloads it. Run xattr -cr /Applications/Figy*.app once and it opens normally. The install script avoids this entirely, because curl never sets the quarantine flag.",
   },
   {
     q: "Do I need Oh My Zsh or a special shell?",
-    a: "No. On macOS and Linux FigyTerm launches whatever your $SHELL points to — zsh, bash and fish all work out of the box. On Windows it prefers PowerShell 7, then Windows PowerShell, then cmd.exe. Oh My Zsh is optional and only unlocks the live theme picker in Settings.",
+    a: "No. On macOS and Linux Figylo launches whatever your $SHELL points to — zsh, bash and fish all work out of the box. On Windows it prefers PowerShell 7, then Windows PowerShell, then cmd.exe. Oh My Zsh is optional and only unlocks the live theme picker in Settings.",
   },
   {
     q: "How do updates work?",
-    a: "FigyTerm updates itself. The built-in Tauri updater checks GitHub Releases and installs new versions in one click, so you only ever install manually once. The exceptions are the packages meant to be managed by something else — a Linux .deb or .rpm and the Windows .msi — where FigyTerm reports the new version and leaves the install to whatever put it there.",
+    a: "Figylo updates itself. The built-in Tauri updater checks GitHub Releases and installs new versions in one click, so you only ever install manually once. The exceptions are the packages meant to be managed by something else — a Linux .deb or .rpm and the Windows .msi — where Figylo reports the new version and leaves the install to whatever put it there.",
   },
   {
     q: "What does it cost?",
-    a: "Nothing, and there is no paid tier to upgrade to. FigyTerm is MIT licensed and developed in public.",
+    a: "Nothing, and there is no paid tier to upgrade to. Figylo is MIT licensed and developed in public.",
   },
 ] as const;
 

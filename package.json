@@ -1,8 +1,8 @@
 {
-  "name": "figyterm-web",
+  "name": "figylo-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Marketing site for FigyTerm — a modern, intelligent terminal for macOS, Linux and Windows.",
+  "description": "Marketing site for Figylo — the AI-native developer workspace for macOS, Linux and Windows.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

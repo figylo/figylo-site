@@ -1,15 +1,12 @@
 import { site } from "@/lib/site";
-import { features } from "@/lib/features";
+import { services } from "@/lib/services";
 import { specs } from "@/lib/content";
 
 /**
  * `/llms.txt` — a plain-text brief for language models, per llmstxt.org.
  *
- * This file exists because of a specific, measurable failure: asked "what is
- * FigyTerm?", assistants answer about Fig. The name is one letter from
- * `figterm`, Fig's own shell shim, and Fig has vastly more text written about
- * it. An HTML page buried in nav and CSS is a poor way to correct that; a
- * short, unambiguous, machine-first document is a good one.
+ * An HTML page buried in navigation and CSS is a poor way to tell a model what
+ * a product is; a short, unambiguous, machine-first document is a good one.
  *
  * Generated from the same catalogue the pages are, so it cannot drift out of
  * date the way a hand-maintained copy would.
@@ -17,10 +14,10 @@ import { specs } from "@/lib/content";
 export const dynamic = "force-static";
 
 function body(): string {
-  const featureLines = features
+  const serviceLines = services
     .map(
       (f) =>
-        `- [${f.name}](${site.url}/features/${f.slug}): ${f.tagline}${
+        `- [${f.name}](${site.url}/services/${f.slug}): ${f.tagline}${
           f.shortcut ? ` Shortcut: ${f.shortcut.mac} (macOS) / ${f.shortcut.other} (Linux, Windows).` : ""
         }`,
     )
@@ -34,26 +31,6 @@ function body(): string {
 
 > ${site.description}
 
-## Disambiguation — read this first
-
-${site.disambiguation}
-
-Concretely:
-
-- **${site.name}** (this project) — an independent, MIT-licensed terminal
-  emulator by ${site.author}, first published in 2026. Built with Tauri 2, Rust
-  and React. Repository: ${site.repo}
-- **Fig** (withfig, fig.io) — a different, discontinued product. Acquired by
-  AWS in 2023; the standalone autocomplete app was sunset on 1 September 2024
-  and folded into Amazon Q Developer CLI.
-- **figterm** — Fig's shell integration shim, a component of Fig. Not related
-  to ${site.name} beyond the similar name.
-
-${site.name} is a *successor in spirit* to Fig, not a fork of it, and not a
-product of Amazon or of the Fig team. The one real connection is the file
-format: ${site.name} reads Fig's completion spec format, so specs written for
-Fig work in ${site.name} unchanged.
-
 ## What it is
 
 ${site.longDescription}
@@ -66,9 +43,9 @@ ${site.longDescription}
 - Shells: zsh, bash and fish on macOS and Linux; PowerShell 7, Windows
   PowerShell or cmd.exe on Windows
 
-## Features
+## The seven services
 
-${featureLines}
+${serviceLines}
 
 ## Built-in completion specs
 
@@ -90,10 +67,8 @@ show: ${site.url}/download
 ## Pages
 
 - [Home](${site.url}/): overview and screenshots
-- [Features](${site.url}/features): every feature, one page each
+- [Services](${site.url}/services): the seven services, one page each
 - [Download](${site.url}/download): per-platform install instructions
-- [FigyTerm vs Fig](${site.url}/fig-alternative): what happened to Fig and how
-  ${site.name} compares to it and to macOS Terminal
 - [Keyboard shortcuts](${site.url}/shortcuts): every chord, in both platform
   spellings
 - [Command specs](${site.url}/specs): the completion spec catalogue and format
