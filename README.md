@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <em>Domain pending — see <code>docs/figylo-rebrand.md</code></em>
+  <a href="https://figylo.dev">figylo.dev</a>
 </p>
 
 ---
@@ -117,7 +117,7 @@ Capture at **3002 × 1898** to match the existing set. See
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | the live origin | Canonical origin. Used for canonicals, Open Graph URLs, the sitemap and every `@id` in the structured data |
+| `NEXT_PUBLIC_SITE_URL` | `https://figylo.dev` | Canonical origin. Used for canonicals, Open Graph URLs, the sitemap and every `@id` in the structured data |
 
 Set it for a preview deployment so the canonicals do not all point at
 production.

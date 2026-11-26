@@ -37,13 +37,19 @@ export const site = {
    */
   proofLine: "Everything developers need. One flow.",
   /*
+   * The canonical origin, and the single place it is written down. Canonical
+   * tags, Open Graph URLs, the sitemap, robots.txt's `host`, `llms.txt` and
+   * every `@id` in the structured data are built from it, so the environment
+   * variable only ever needs to differ for a preview deployment.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://figylo.dev",
+  /*
    * Repository URLs still carry the old name: the app repo rename is out of
    * scope for the website rebrand (see docs/figylo-rebrand.md §9). These are
    * live, working links, not an oversight — change them only when
    * `code4mk/figyterm` itself is renamed, and change `installCommands` in the
    * same edit.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://figyterm.code4mk.org",
   repo: "https://github.com/code4mk/figyterm",
   releases: "https://github.com/code4mk/figyterm/releases",
   docs: "https://github.com/code4mk/figyterm/tree/main/docs",

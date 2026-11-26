@@ -47,9 +47,11 @@ positioning. A spec format is a compatibility note, not an identity.
 
 ### Still to settle before Phase 1 starts
 
-1. **The exact domain.** `figylo.com` is the strongest if available;
-   `figylo.dev` and `figylo.app` are good fallbacks and read as developer
-   tools. Everything below writes it as `figylo.<tld>`.
+1. ~~**The exact domain.**~~ **Settled: `figylo.dev`**, registered. It is in
+   `site.url` as the fallback, so the site builds against it with no
+   environment variable set at all. `.dev` is on the HSTS preload list, which
+   means HTTPS is not negotiable on it — no http:// anything, ever, including
+   in a redirect source.
 2. **The logo mark.** `public/logo-mark.png` is the FigyTerm mark and is used
    in the nav, the footer, the README and every OG image. A new mark is needed,
    or an explicit decision to keep the existing one.
@@ -258,20 +260,23 @@ them Fig-shaped). Lead clusters after the rewrite:
 The old domain is `figyterm.code4mk.org` (Vercel project `figyterm`). The new
 one is a standalone registration, which means a full host move, not a rename.
 
-1. Register `figylo.<tld>`; add it to the Vercel project; set it as the
-   **primary** domain so Vercel issues the canonical redirect
+1. ~~Register `figylo.dev`~~ — done. Add it to the Vercel project and set it
+   as the **primary** domain, so Vercel issues the canonical redirect
 2. Keep `figyterm.code4mk.org` attached to the same project as a redirect
-   domain — Vercel 308s non-primary domains to the primary automatically, which
-   preserves deep links (`/features/git` → `figylo.<tld>/features/git`). **Do
-   not** delete the old domain; it should keep redirecting for at least 12
-   months
-3. `NEXT_PUBLIC_SITE_URL` → `https://figylo.<tld>` in Vercel's env settings,
-   and update the fallback in `lib/site.ts`. Everything canonical flows from
+   domain. Vercel 308s a non-primary domain to the primary and keeps the path,
+   and the app's own redirects then finish the job — so an old deep link makes
+   two hops and still lands correctly:
+   `figyterm.code4mk.org/features/git` → `figylo.dev/features/git` →
+   `figylo.dev/services/figy-code-editor`. **Do not** delete the old domain; it
+   should keep redirecting for at least 12 months
+3. The fallback in `lib/site.ts` is already `https://figylo.dev`, so
+   `NEXT_PUBLIC_SITE_URL` only needs setting if a preview deployment should
+   claim a different origin — leave it unset in production. Everything canonical flows from
    here: `metadataBase`, canonicals, `sitemap.xml`, `robots.txt` `host`,
    JSON-LD `@id`s, `llms.txt` links, OG image URLs
-4. Add a redirect in `next.config.ts` for the one deleted route:
-   `/fig-alternative` → `/features/autocomplete`, permanent. It is the site's
-   most-linked page; a 404 there wastes whatever authority it has
+4. ~~Add the path redirects~~ — done, in `next.config.ts`. Eleven paths,
+   listed one by one rather than behind a `/features/:slug` catch-all, because
+   every slug changed in the same pass
 5. Google Search Console: add the new property, use **Change of Address** on
    the old one, resubmit `sitemap.xml` on both
 6. Update outbound references that point *at* the site: the app repo's README
